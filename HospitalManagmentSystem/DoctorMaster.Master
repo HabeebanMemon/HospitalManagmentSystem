@@ -1,0 +1,85 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true"
+   CodeFile="DoctorMaster.Master.cs" Inherits="DoctorMaster" %>
+<!DOCTYPE html>
+<html lang="en">
+<head runat="server">
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Doctor Portal — City General Hospital</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+  <style>
+    :root{--sidebar:#148F77;--accent:#1ABC9C;--topbar:#117A65;}
+    body{display:flex;min-height:100vh;background:#f0faf7;}
+    #sidebar{width:260px;min-height:100vh;background:var(--sidebar);
+             position:fixed;top:0;left:0;z-index:1000;overflow-y:auto;}
+    #sidebar .brand{padding:20px;background:rgba(0,0,0,.15);color:#fff;
+                    font-size:1.1rem;font-weight:700;text-align:center;
+                    border-bottom:1px solid rgba(255,255,255,.15);}
+    #sidebar .nav-link{color:rgba(255,255,255,.82);padding:11px 20px;
+                       border-left:3px solid transparent;transition:.2s;}
+    #sidebar .nav-link:hover,#sidebar .nav-link.active{
+      color:#fff;background:rgba(255,255,255,.12);border-left-color:#fff;}
+    #sidebar .nav-link i{width:24px;}
+    #main{margin-left:260px;flex:1;display:flex;flex-direction:column;}
+    #topbar{background:var(--topbar);color:#fff;padding:12px 24px;
+            display:flex;align-items:center;justify-content:space-between;
+            position:sticky;top:0;z-index:900;box-shadow:0 2px 6px rgba(0,0,0,.2);}
+    #content{padding:30px;flex:1;}
+    .card{border:none;border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,.07);}
+    .card-header{border-radius:12px 12px 0 0!important;font-weight:600;}
+    .stat-card{border-radius:12px;color:#fff;padding:24px;position:relative;overflow:hidden;}
+    .stat-card .icon{position:absolute;right:16px;top:16px;font-size:3rem;opacity:.22;}
+    .table th{background:#148F77;color:#fff;}
+  </style>
+  <asp:ContentPlaceHolder ID="head" runat="server"/>
+</head>
+<body>
+
+<%-- ✅ FORM TAG ADDED --%>
+<form id="form1" runat="server">
+
+<div id="sidebar">
+  <div class="brand"><i class="fas fa-stethoscope me-2"></i>Doctor Portal</div>
+  <nav class="nav flex-column mt-3">
+    <a class="nav-link" href="~/Doctor/DoctorDashboard.aspx"       runat="server">
+      <i class="fas fa-tachometer-alt"></i> Dashboard</a>
+    <a class="nav-link" href="~/Doctor/MyAppointments.aspx"         runat="server">
+      <i class="fas fa-calendar-check"></i> My Appointments</a>
+    <a class="nav-link" href="~/Doctor/PatientRecords.aspx"         runat="server">
+      <i class="fas fa-folder-open"></i> Patient Records</a>
+    <a class="nav-link" href="~/Doctor/AddPrescription.aspx"        runat="server">
+      <i class="fas fa-prescription"></i> Add Prescription</a>
+    <a class="nav-link" href="~/Doctor/ViewPrescriptions.aspx"      runat="server">
+      <i class="fas fa-file-medical"></i> View Prescriptions</a>
+    <a class="nav-link" href="~/Doctor/MySchedule.aspx"             runat="server">
+      <i class="fas fa-clock"></i> My Schedule</a>
+    <a class="nav-link" href="~/Doctor/PatientMedicalHistory.aspx"  runat="server">
+      <i class="fas fa-history"></i> Medical History</a>
+    <a class="nav-link" href="~/Doctor/DoctorProfile.aspx"          runat="server">
+      <i class="fas fa-user-circle"></i> My Profile</a>
+    <hr style="border-color:rgba(255,255,255,.2);margin:10px 20px;"/>
+    <a class="nav-link text-warning" href="~/Account/Logout.aspx" runat="server">
+      <i class="fas fa-sign-out-alt"></i> Logout</a>
+  </nav>
+</div>
+
+<div id="main">
+  <div id="topbar">
+    <span><i class="fas fa-bars me-3"></i>
+      <asp:Literal ID="litPageTitle" runat="server" Text="Dashboard"/></span>
+    <span><i class="fas fa-user-md me-2"></i>Dr.
+      <asp:Literal ID="litDoctorName" runat="server"/></span>
+  </div>
+  <div id="content">
+    <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server"/>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<asp:ContentPlaceHolder ID="scripts" runat="server"/>
+
+<%-- ✅ FORM TAG CLOSES HERE --%>
+</form>
+
+</body>
+</html>

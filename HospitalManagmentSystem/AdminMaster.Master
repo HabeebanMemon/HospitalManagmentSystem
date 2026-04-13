@@ -1,0 +1,94 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true"
+   CodeFile="AdminMaster.Master.cs" Inherits="AdminMaster" %>
+<!DOCTYPE html>
+<html lang="en">
+<head runat="server">
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Admin Panel — City General Hospital</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+  <style>
+    :root{--sidebar:#1A5276;--accent:#148F77;--topbar:#2980B9;}
+    body{display:flex;min-height:100vh;background:#f5f6fa;}
+    #sidebar{width:260px;min-height:100vh;background:var(--sidebar);
+             position:fixed;top:0;left:0;z-index:1000;overflow-y:auto;}
+    #sidebar .brand{padding:20px;background:rgba(0,0,0,.2);
+                    color:#fff;font-size:1.1rem;font-weight:700;
+                    text-align:center;border-bottom:1px solid rgba(255,255,255,.1);}
+    #sidebar .nav-link{color:rgba(255,255,255,.8);padding:10px 20px;
+                       border-left:3px solid transparent;transition:.2s;}
+    #sidebar .nav-link:hover,#sidebar .nav-link.active{
+      color:#fff;background:rgba(255,255,255,.1);border-left-color:#fff;}
+    #sidebar .nav-link i{width:24px;}
+    #main{margin-left:260px;flex:1;display:flex;flex-direction:column;}
+    #topbar{background:var(--topbar);color:#fff;padding:12px 24px;
+            display:flex;align-items:center;justify-content:space-between;
+            position:sticky;top:0;z-index:900;}
+    #content{padding:30px;flex:1;}
+    .card{border:none;border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,.08);}
+    .card-header{border-radius:12px 12px 0 0!important;font-weight:600;}
+    .stat-card{border-radius:12px;color:#fff;padding:24px;position:relative;overflow:hidden;}
+    .stat-card .icon{position:absolute;right:16px;top:16px;font-size:3rem;opacity:.25;}
+    .table th{background:#1A5276;color:#fff;}
+    .badge-pending{background:#f39c12;} .badge-confirmed{background:#27ae60;}
+    .badge-cancelled{background:#e74c3c;} .badge-completed{background:#2980b9;}
+  </style>
+  <asp:ContentPlaceHolder ID="head" runat="server"/>
+</head>
+<body>
+
+<%-- ✅ FORM TAG ADDED - wraps everything --%>
+<form id="form1" runat="server">
+
+<!-- SIDEBAR -->
+<div id="sidebar">
+  <div class="brand"><i class="fas fa-hospital-alt me-2"></i>HMS Admin</div>
+  <nav class="nav flex-column mt-3">
+    <a class="nav-link" href="~/Admin/AdminDashboard.aspx" runat="server">
+      <i class="fas fa-tachometer-alt"></i> Dashboard</a>
+    <a class="nav-link" href="~/Admin/ManageDoctors.aspx" runat="server">
+      <i class="fas fa-user-md"></i> Doctors</a>
+    <a class="nav-link" href="~/Admin/ManagePatients.aspx" runat="server">
+      <i class="fas fa-procedures"></i> Patients</a>
+    <a class="nav-link" href="~/Admin/ManageAppointments.aspx" runat="server">
+      <i class="fas fa-calendar-check"></i> Appointments</a>
+    <a class="nav-link" href="~/Admin/ManageDepartments.aspx" runat="server">
+      <i class="fas fa-building"></i> Departments</a>
+    <a class="nav-link" href="~/Admin/ManageRooms.aspx" runat="server">
+      <i class="fas fa-bed"></i> Rooms</a>
+    <a class="nav-link" href="~/Admin/BillingReport.aspx" runat="server">
+      <i class="fas fa-file-invoice-dollar"></i> Billing</a>
+    <a class="nav-link" href="~/Admin/FinancialReports.aspx" runat="server">
+      <i class="fas fa-chart-bar"></i> Financial Reports</a>
+    <a class="nav-link" href="~/Admin/SystemSettings.aspx" runat="server">
+      <i class="fas fa-cog"></i> Settings</a>
+    <hr style="border-color:rgba(255,255,255,.2);margin:10px 20px;"/>
+    <a class="nav-link text-warning" href="~/Account/Logout.aspx" runat="server">
+      <i class="fas fa-sign-out-alt"></i> Logout</a>
+  </nav>
+</div>
+
+<!-- MAIN -->
+<div id="main">
+  <div id="topbar">
+    <span><i class="fas fa-bars me-3"></i>
+      <asp:Literal ID="litPageTitle" runat="server" Text="Dashboard"/>
+    </span>
+    <span>
+      <i class="fas fa-user-shield me-2"></i>
+      <asp:Literal ID="litAdminName" runat="server"/>
+    </span>
+  </div>
+  <div id="content">
+    <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server"/>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<asp:ContentPlaceHolder ID="scripts" runat="server"/>
+
+<%-- ✅ FORM TAG CLOSES HERE - after everything --%>
+</form>
+
+</body>
+</html>
